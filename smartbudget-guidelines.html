@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SmartBudget – Project Guidelines</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    body { font-family: 'DM Sans', sans-serif; background: #f4f6fa; color: #1a1d26; margin: 0; padding: 0; }
+    .page { max-width: 820px; margin: 40px auto; background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 8px 40px rgba(0,0,0,0.08); }
+    .hero { background: linear-gradient(135deg, #0d0f14 0%, #1a2235 100%); color: #fff; padding: 48px 48px 40px; }
+    .hero h1 { font-family: 'Syne', sans-serif; font-size: 2.2rem; font-weight: 800; margin: 0 0 8px; }
+    .hero h1 span { color: #00e5a0; }
+    .hero p { color: #9ba3b5; font-size: 0.95rem; margin: 0; }
+    .badge { display: inline-block; background: rgba(0,229,160,0.15); color: #00e5a0; border: 1px solid rgba(0,229,160,0.3); padding: 4px 12px; border-radius: 99px; font-size: 0.75rem; font-weight: 500; margin-bottom: 16px; }
+    .body { padding: 40px 48px; }
+    h2 { font-family: 'Syne', sans-serif; font-size: 1.2rem; font-weight: 700; color: #0d0f14; margin: 32px 0 14px; padding-bottom: 8px; border-bottom: 2px solid #f0f2f7; }
+    h2:first-of-type { margin-top: 0; }
+    h3 { font-size: 0.95rem; font-weight: 600; color: #333; margin: 18px 0 8px; }
+    p { line-height: 1.7; color: #444; font-size: 0.92rem; margin: 0 0 12px; }
+    ul, ol { padding-left: 20px; color: #444; font-size: 0.92rem; line-height: 1.9; margin: 0 0 12px; }
+    code { background: #f0f2f7; border-radius: 5px; padding: 2px 7px; font-size: 0.82rem; color: #e04040; font-family: monospace; }
+    .highlight { background: #f8faff; border-left: 4px solid #00e5a0; padding: 14px 18px; border-radius: 0 8px 8px 0; margin: 14px 0; font-size: 0.9rem; color: #333; }
+    .week-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 14px 0; }
+    .week-card { background: #f8faff; border: 1px solid #e5e9f5; border-radius: 10px; padding: 16px 18px; }
+    .week-card .wk { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.8rem; color: #00b37a; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
+    .week-card .wk-title { font-weight: 600; font-size: 0.9rem; margin-bottom: 6px; }
+    .week-card ul { margin: 0; padding-left: 16px; font-size: 0.82rem; }
+    .tech-table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 0.88rem; }
+    .tech-table th { background: #f0f2f7; text-align: left; padding: 10px 14px; font-weight: 600; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.8px; color: #666; }
+    .tech-table td { padding: 10px 14px; border-bottom: 1px solid #f0f2f7; }
+    .tech-table tr:last-child td { border-bottom: none; }
+    .feature-list li { margin-bottom: 6px; }
+    .feature-list li strong { color: #0d0f14; }
+    .tip { background: #fffbea; border: 1px solid #f7c948; border-radius: 8px; padding: 12px 16px; font-size: 0.85rem; color: #7a5c00; margin: 10px 0; }
+    .tip::before { content: '💡 '; }
+    footer { background: #f8faff; padding: 20px 48px; border-top: 1px solid #eef0f6; font-size: 0.8rem; color: #9ba3b5; text-align: center; }
+  </style>
+</head>
+<body>
+<div class="page">
+  <div class="hero">
+    <div class="badge">3MTT Software Development Track</div>
+    <h1>Smart<span>Budget</span></h1>
+    <p>Personal Finance Tracker Web App — Project Guidelines & Documentation</p>
+  </div>
+  <div class="body">
+
+    <h2>📌 Project Overview</h2>
+    <p><strong>SmartBudget</strong> is a lightweight, offline-capable web application that helps individuals and small business owners in Nigeria track their income, expenses, and savings goals — all without needing an internet connection or a backend server.</p>
+    <div class="highlight">All data is saved in the user's browser using <code>localStorage</code>, meaning no database or server setup is required. The entire app runs from a single HTML file.</div>
+
+    <h2>🎯 Problem Statement</h2>
+    <p>Many Nigerians, especially small business owners and young professionals, struggle to manage their personal finances effectively. Existing apps are either too complex, not free, or not tailored to the Nigerian context. SmartBudget solves this by providing a dead-simple, Naira-first budgeting tool that works even without internet.</p>
+
+    <h2>🛠️ Tech Stack</h2>
+    <table class="tech-table">
+      <tr><th>Layer</th><th>Technology</th><th>Purpose</th></tr>
+      <tr><td>Structure</td><td>HTML5</td><td>Page layout and content</td></tr>
+      <tr><td>Styling</td><td>CSS3 (Flexbox + Grid)</td><td>Visual design and responsiveness</td></tr>
+      <tr><td>Logic</td><td>Vanilla JavaScript</td><td>App functionality and data handling</td></tr>
+      <tr><td>Storage</td><td>Browser localStorage</td><td>Saving transactions persistently</td></tr>
+      <tr><td>Charts</td><td>Chart.js (CDN)</td><td>Expense breakdown visualization</td></tr>
+      <tr><td>Fonts</td><td>Google Fonts (Syne + DM Sans)</td><td>Typography</td></tr>
+    </table>
+
+    <h2>✅ Features</h2>
+    <ul class="feature-list">
+      <li><strong>Income/Expense Toggle:</strong> Switch between adding income or expense with a single click.</li>
+      <li><strong>Add Transactions:</strong> Log a transaction with a description, amount (₦), category, and date.</li>
+      <li><strong>Dashboard Summary:</strong> Live cards showing Total Balance, Total Income, and Total Expenses.</li>
+      <li><strong>Category Breakdown Chart:</strong> A doughnut chart (powered by Chart.js) showing spending by category.</li>
+      <li><strong>Savings Goal Tracker:</strong> Set a monthly goal and log how much you've saved — with a progress bar.</li>
+      <li><strong>Transaction History:</strong> Filterable list (All / Income / Expense) of all past transactions.</li>
+      <li><strong>Delete Transactions:</strong> Remove any transaction with a single click.</li>
+      <li><strong>Data Persistence:</strong> All data is saved in <code>localStorage</code> — no data lost on page refresh.</li>
+      <li><strong>Toast Notifications:</strong> Friendly pop-up feedback messages for user actions.</li>
+      <li><strong>Responsive Design:</strong> Works on mobile, tablet, and desktop screens.</li>
+    </ul>
+
+    <h2>📁 Project File Structure</h2>
+    <p>This project is intentionally kept in a single file for portability:</p>
+    <ul>
+      <li><code>smartbudget.html</code> — The entire app (HTML + CSS + JavaScript in one file)</li>
+    </ul>
+    <div class="tip">A single-file app is easy to share, open on any device, and submit. Just double-click the file in any browser to run it!</div>
+
+    <h2>🚀 How to Run the App</h2>
+    <ol>
+      <li>Download the file <code>smartbudget.html</code> to your computer.</li>
+      <li>Double-click it — it will open in your default web browser (Chrome, Firefox, Edge, etc.).</li>
+      <li>No installation, no server, no internet connection needed.</li>
+      <li>All your data is saved automatically in the browser.</li>
+    </ol>
+    <div class="tip">To share the app with someone, simply send them the HTML file. They can open it the same way.</div>
+
+    <h2>🗓️ 4-Week Development Timeline</h2>
+    <div class="week-grid">
+      <div class="week-card">
+        <div class="wk">Week 1</div>
+        <div class="wk-title">UI Design & Layout</div>
+        <ul>
+          <li>Set up HTML structure</li>
+          <li>Design header, summary cards</li>
+          <li>Style with CSS variables</li>
+          <li>Create responsive grid layout</li>
+        </ul>
+      </div>
+      <div class="week-card">
+        <div class="wk">Week 2</div>
+        <div class="wk-title">Core JavaScript Logic</div>
+        <ul>
+          <li>Add/delete transaction functions</li>
+          <li>localStorage save/load</li>
+          <li>Summary calculations</li>
+          <li>Type toggle (income/expense)</li>
+        </ul>
+      </div>
+      <div class="week-card">
+        <div class="wk">Week 3</div>
+        <div class="wk-title">Charts & Goal Tracker</div>
+        <ul>
+          <li>Integrate Chart.js doughnut chart</li>
+          <li>Category grouping logic</li>
+          <li>Savings goal input + progress bar</li>
+          <li>Filter buttons for history</li>
+        </ul>
+      </div>
+      <div class="week-card">
+        <div class="wk">Week 4</div>
+        <div class="wk-title">Testing & Polish</div>
+        <ul>
+          <li>Test on mobile devices</li>
+          <li>Add toast notifications</li>
+          <li>Input validation</li>
+          <li>Final review & documentation</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>📦 Deliverables</h2>
+    <ul>
+      <li>✅ Fully functional web app (<code>smartbudget.html</code>)</li>
+      <li>✅ Project guidelines document (this file)</li>
+      <li>⬜ Short demo video or screenshots (record a walkthrough)</li>
+      <li>⬜ README file (brief description of the project)</li>
+    </ul>
+
+    <h2>🔑 Key JavaScript Concepts Used</h2>
+    <ul>
+      <li><strong>localStorage:</strong> Saving and retrieving data from the browser without a database.</li>
+      <li><strong>JSON.parse / JSON.stringify:</strong> Converting JavaScript objects to/from text for storage.</li>
+      <li><strong>Array methods:</strong> <code>.filter()</code>, <code>.map()</code>, <code>.reduce()</code> for processing transactions.</li>
+      <li><strong>DOM Manipulation:</strong> <code>innerHTML</code>, <code>getElementById</code>, dynamic list rendering.</li>
+      <li><strong>Event handling:</strong> <code>onclick</code>, <code>oninput</code> for interactivity.</li>
+      <li><strong>Chart.js API:</strong> Creating and updating charts from JavaScript data.</li>
+    </ul>
+
+    <h2>🔮 Future Improvements (Optional)</h2>
+    <ul>
+      <li>Add a backend with <strong>Node.js + Express</strong> to sync data across devices.</li>
+      <li>Add user authentication (login/register) with a database.</li>
+      <li>Export transactions as a <strong>CSV or PDF</strong> report.</li>
+      <li>Add <strong>monthly/yearly reports</strong> with date filtering.</li>
+      <li>Convert to a <strong>Progressive Web App (PWA)</strong> so it can be installed on phones.</li>
+    </ul>
+
+    <h2>✊ Why This Project Qualifies for 3MTT</h2>
+    <ul>
+      <li>Solves a <strong>real-world Nigerian problem</strong> (personal finance management)</li>
+      <li>Uses <strong>core skills</strong> from the Software Development track (HTML, CSS, JS)</li>
+      <li>Demonstrates <strong>data persistence</strong> without a backend</li>
+      <li>Shows understanding of <strong>UI/UX design</strong> principles</li>
+      <li>Is <strong>portable and shareable</strong> — runs from a single file</li>
+      <li>Has a clear path for <strong>future scalability</strong></li>
+    </ul>
+
+  </div>
+  <footer>SmartBudget — 3MTT Software Development Track Project · Built with HTML, CSS & JavaScript</footer>
+</div>
+</body>
+</html>
